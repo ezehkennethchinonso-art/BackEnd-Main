@@ -30,7 +30,7 @@ app.use("/auth", authRouter);
 app.get("/health", (req,res)=> {
     res.status(200).json({
         success: true,
-        message: ""
+        message: "Server is healthy"
     })
 })
 
