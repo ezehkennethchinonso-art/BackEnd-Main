@@ -14,25 +14,30 @@ const app = express();
 app.use(express.json());
 app.use(cookieparser());
 
+const allowedOrigins = [
+  "http://127.0.0.1:5500",
+  "https://front-end-authentication-demo.vercel.app",
+];
 
-app.use(cors({
-    origin:'http://127.0.0.1:5500',
-credentials: true
-}));
+app.use(
+  cors({
+    origin: allowedOrigins,
+    credentials: true,
+  }),
+);
 
 app.use("/products", productRouter);
 app.use("/user", userRoutes);
 app.use("/login", loginRoute);
 app.use("/register", registerRoute);
-app.use("/admin", adminRoutes)
+app.use("/admin", adminRoutes);
 app.use("/auth", authRouter);
 
-app.get("/health", (req,res)=> {
-    res.status(200).json({
-        success: true,
-        message: "Server is healthy"
-    })
-})
-
+app.get("/health", (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: "Server is healthy",
+  });
+});
 
 export default app;
